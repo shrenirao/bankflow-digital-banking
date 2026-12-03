@@ -1,11 +1,86 @@
 {
   "version": 4,
   "targets": {
-    "net11.0": {}
+    "net11.0": {
+      "Microsoft.AspNetCore.Http.Abstractions/2.3.14": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.AspNetCore.Http.Features": "2.3.13"
+        },
+        "compile": {
+          "lib/netstandard2.0/Microsoft.AspNetCore.Http.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.AspNetCore.Http.Abstractions.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Http.Features/2.3.13": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/Microsoft.AspNetCore.Http.Features.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.AspNetCore.Http.Features.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "BankFlow.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v11.0",
+        "compile": {
+          "bin/placeholder/BankFlow.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BankFlow.Domain.dll": {}
+        }
+      }
+    }
   },
-  "libraries": {},
+  "libraries": {
+    "Microsoft.AspNetCore.Http.Abstractions/2.3.14": {
+      "sha512": "QZAX9SnL88A/ea0XV/GpyH93gwdP81n8XRq/WxpL119lf951LPCKCvejzLUV1cFabFW3AlhXSxZ8jY9DGBsqyA==",
+      "type": "package",
+      "path": "microsoft.aspnetcore.http.abstractions/2.3.14",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/netstandard2.0/Microsoft.AspNetCore.Http.Abstractions.dll",
+        "lib/netstandard2.0/Microsoft.AspNetCore.Http.Abstractions.xml",
+        "microsoft.aspnetcore.http.abstractions.2.3.14.nupkg.sha512",
+        "microsoft.aspnetcore.http.abstractions.nuspec"
+      ]
+    },
+    "Microsoft.AspNetCore.Http.Features/2.3.13": {
+      "sha512": "B4qCTzbJlz/pLUThK/bkh+ENcw/54Ugd+OiE1H2t9hI9vdjzz1ZKsHx/EWDi1wDx2eaXKltw9V41DTAEzSm7IA==",
+      "type": "package",
+      "path": "microsoft.aspnetcore.http.features/2.3.13",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/netstandard2.0/Microsoft.AspNetCore.Http.Features.dll",
+        "lib/netstandard2.0/Microsoft.AspNetCore.Http.Features.xml",
+        "microsoft.aspnetcore.http.features.2.3.13.nupkg.sha512",
+        "microsoft.aspnetcore.http.features.nuspec"
+      ]
+    },
+    "BankFlow.Domain/1.0.0": {
+      "type": "project",
+      "path": "../BankFlow.Domain/BankFlow.Domain.csproj",
+      "msbuildProject": "../BankFlow.Domain/BankFlow.Domain.csproj"
+    }
+  },
   "projectFileDependencyGroups": {
-    "net11.0": []
+    "net11.0": [
+      "BankFlow.Domain >= 1.0.0",
+      "Microsoft.AspNetCore.Http.Abstractions >= 2.3.14"
+    ]
   },
   "packageFolders": {
     "C:\\Users\\DELL\\.nuget\\packages\\": {}
@@ -13,11 +88,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\backend\\BankFlow.Application\\BankFlow.Application.csproj",
+      "projectUniqueName": "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\Backend\\BankFlow.Application\\BankFlow.Application.csproj",
       "projectName": "BankFlow.Application",
-      "projectPath": "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\backend\\BankFlow.Application\\BankFlow.Application.csproj",
+      "projectPath": "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\Backend\\BankFlow.Application\\BankFlow.Application.csproj",
       "packagesPath": "C:\\Users\\DELL\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\backend\\BankFlow.Application\\obj\\",
+      "outputPath": "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\Backend\\BankFlow.Application\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\DELL\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -32,7 +107,11 @@
         "net11.0": {
           "framework": "net11.0",
           "targetAlias": "net11.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\Backend\\BankFlow.Domain\\BankFlow.Domain.csproj": {
+              "projectPath": "C:\\Users\\DELL\\OneDrive\\Desktop\\BankFlow\\Backend\\BankFlow.Domain\\BankFlow.Domain.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
@@ -51,6 +130,12 @@
       "net11.0": {
         "framework": "net11.0",
         "targetAlias": "net11.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.Http.Abstractions": {
+            "target": "Package",
+            "version": "[2.3.14, )"
+          }
+        },
         "imports": [
           "net461",
           "net462",

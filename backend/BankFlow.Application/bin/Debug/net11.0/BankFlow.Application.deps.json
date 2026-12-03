@@ -1,0 +1,75 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "BankFlow.Application/1.0.0": {
+        "dependencies": {
+          "BankFlow.Domain": "1.0.0",
+          "Microsoft.AspNetCore.Http.Abstractions": "2.3.14"
+        },
+        "runtime": {
+          "BankFlow.Application.dll": {}
+        }
+      },
+      "Microsoft.AspNetCore.Http.Abstractions/2.3.14": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Http.Features": "2.3.13"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.AspNetCore.Http.Abstractions.dll": {
+            "assemblyVersion": "2.3.14.0",
+            "fileVersion": "2.3.14.26302",
+            "localPath": "Microsoft.AspNetCore.Http.Abstractions.dll"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Http.Features/2.3.13": {
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.AspNetCore.Http.Features.dll": {
+            "assemblyVersion": "2.3.13.0",
+            "fileVersion": "2.3.13.26246",
+            "localPath": "Microsoft.AspNetCore.Http.Features.dll"
+          }
+        }
+      },
+      "BankFlow.Domain/1.0.0": {
+        "runtime": {
+          "BankFlow.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "BankFlow.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.Http.Abstractions/2.3.14": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-QZAX9SnL88A/ea0XV/GpyH93gwdP81n8XRq/WxpL119lf951LPCKCvejzLUV1cFabFW3AlhXSxZ8jY9DGBsqyA==",
+      "path": "microsoft.aspnetcore.http.abstractions/2.3.14",
+      "hashPath": "microsoft.aspnetcore.http.abstractions.2.3.14.nupkg.sha512"
+    },
+    "Microsoft.AspNetCore.Http.Features/2.3.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-B4qCTzbJlz/pLUThK/bkh+ENcw/54Ugd+OiE1H2t9hI9vdjzz1ZKsHx/EWDi1wDx2eaXKltw9V41DTAEzSm7IA==",
+      "path": "microsoft.aspnetcore.http.features/2.3.13",
+      "hashPath": "microsoft.aspnetcore.http.features.2.3.13.nupkg.sha512"
+    },
+    "BankFlow.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,136 @@
+.role-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f6f8fb;
+}
+
+.role-page__header {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px clamp(20px, 5vw, 64px);
+  border-bottom: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.role-page__brand,
+.role-page__user,
+.role-page__user button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.role-page__brand {
+  gap: 10px;
+  color: var(--color-navy);
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.role-page__brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-teal);
+  color: white;
+  font-size: 17px;
+  letter-spacing: -2px;
+}
+
+.role-page__user {
+  gap: 15px;
+  color: #69798f;
+  font-size: 11px;
+}
+
+.role-page__user button {
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-navy);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.role-page__content {
+  display: flex;
+  width: min(100% - 32px, 560px);
+  min-height: 430px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 9vh auto;
+  padding: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.role-page__icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: #eaf5f2;
+  color: var(--color-teal);
+}
+
+.role-page__eyebrow {
+  color: var(--color-teal);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.role-page__content h1 {
+  margin: 10px 0;
+  color: var(--color-navy);
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-size: clamp(25px, 4vw, 34px);
+  letter-spacing: -1px;
+}
+
+.role-page__content > p {
+  max-width: 400px;
+  margin: 0;
+  color: #7d8a9e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.role-page__notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 25px;
+  padding: 9px 12px;
+  border-radius: 20px;
+  background: #f2f7f5;
+  color: #48836e;
+  font-size: 10px;
+}
+
+@media (max-width: 500px) {
+  .role-page__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .role-page__content {
+    min-height: 360px;
+    padding: 27px 20px;
+  }
+}

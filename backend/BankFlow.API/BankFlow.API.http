@@ -9,3 +9,35 @@ GET {{BankFlow.API_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+@customerToken = replace-with-customer-jwt
+@agentToken = replace-with-agent-jwt
+@ticketId = 00000000-0000-0000-0000-000000000000
+
+### Create a support ticket as a customer
+POST {{BankFlow.API_HostAddress}}/api/tickets
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "subject": "Unable to access my account",
+  "description": "I cannot sign in after resetting my password."
+}
+
+### Get the current customer's tickets
+GET {{BankFlow.API_HostAddress}}/api/tickets/my
+Authorization: Bearer {{customerToken}}
+
+### Get all support tickets as an agent
+GET {{BankFlow.API_HostAddress}}/api/agent/tickets
+Authorization: Bearer {{agentToken}}
+
+### Assign a ticket to the current agent and update it
+PATCH {{BankFlow.API_HostAddress}}/api/agent/tickets/{{ticketId}}
+Authorization: Bearer {{agentToken}}
+Content-Type: application/json
+
+{
+  "status": 1,
+  "priority": 2
+}

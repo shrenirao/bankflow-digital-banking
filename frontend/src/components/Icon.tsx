@@ -21,6 +21,9 @@ export type IconName =
   | 'sparkle'
   | 'check'
   | 'inbox'
+  | 'mail'
+  | 'lock'
+  | 'user'
 
 interface IconProps {
   name: IconName
@@ -128,6 +131,24 @@ const iconArtwork: Record<IconName, ReactNode> = {
     <>
       <path d="M4 4h16l2 11v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4L4 4Z" />
       <path d="M2 15h5l2 3h6l2-3h5" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
     </>
   ),
 }

@@ -1,3 +1,4 @@
+import { useAuth } from '../context/useAuth'
 import useDashboard from '../context/useDashboard'
 import Icon from './Icon'
 import './DashboardHeader.css'
@@ -7,8 +8,11 @@ interface DashboardHeaderProps {
 }
 
 function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
-  const { customer, unreadNotifications } = useDashboard()
-  const initials = customer.fullName
+  const { unreadNotifications } = useDashboard()
+  const { user } = useAuth()
+  const customerName = user?.name ?? 'Customer'
+  const firstName = customerName.split(' ')[0]
+  const initials = customerName
     .split(' ')
     .map((part) => part[0])
     .join('')
@@ -24,9 +28,9 @@ function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
         <Icon name="menu" size={21} />
       </button>
       <div className="dashboard-header__welcome">
-        <span className="dashboard-header__eyebrow">{customer.membership}</span>
+        <span className="dashboard-header__eyebrow">Personal banking</span>
         <h1>
-          Good morning, {customer.firstName}
+          Good morning, {firstName}
           <span className="dashboard-header__wave" aria-hidden="true">
             ✦
           </span>
@@ -49,7 +53,7 @@ function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
             {initials}
           </span>
           <span className="dashboard-header__profile-copy">
-            <strong>{customer.fullName}</strong>
+            <strong>{customerName}</strong>
             <span>Personal customer</span>
           </span>
         </div>

@@ -4,12 +4,6 @@ export type ApplicationStatus =
   | 'Documents required'
   | 'Submitted'
 
-export interface CustomerProfile {
-  firstName: string
-  fullName: string
-  membership: string
-}
-
 export interface BankingProduct {
   id: string
   name: string
@@ -27,7 +21,6 @@ export interface RecentApplication {
 }
 
 export interface DashboardData {
-  customer: CustomerProfile
   products: BankingProduct[]
   applications: RecentApplication[]
   unreadNotifications: number
@@ -35,11 +28,6 @@ export interface DashboardData {
 
 // Temporary dashboard fixtures for the UI milestone; replace with API data later.
 export const MOCK_DASHBOARD_DATA: DashboardData = {
-  customer: {
-    firstName: 'Jordan',
-    fullName: 'Jordan Lee',
-    membership: 'Personal banking',
-  },
   products: [
     {
       id: 'savings',

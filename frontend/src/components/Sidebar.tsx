@@ -6,6 +6,7 @@ interface SidebarProps {
   isOpen: boolean
   onNavigate: (section: string) => void
   onClose: () => void
+  onLogout: () => void
 }
 
 const navigationItems: { label: string; href: string; icon: IconName }[] = [
@@ -22,6 +23,7 @@ function Sidebar({
   isOpen,
   onNavigate,
   onClose,
+  onLogout,
 }: SidebarProps) {
   return (
     <aside className={`sidebar${isOpen ? ' sidebar--open' : ''}`}>
@@ -83,12 +85,10 @@ function Sidebar({
         <button
           className="sidebar__logout"
           type="button"
-          disabled
-          title="Logout will be available when authentication is added."
+          onClick={onLogout}
         >
           <Icon name="logout" size={19} />
           <span>Logout</span>
-          <span className="sidebar__coming-soon">Soon</span>
         </button>
         <p className="sidebar__version">BANKFLOW · CUSTOMER PORTAL</p>
       </div>

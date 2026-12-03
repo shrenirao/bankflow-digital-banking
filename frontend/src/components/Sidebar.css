@@ -159,23 +159,20 @@
   padding: 0 12px;
   border: 0;
   background: transparent;
-  color: #9aa5b5;
+  color: #68778f;
   text-align: left;
+  cursor: pointer;
 }
 
-.sidebar__logout:disabled {
-  cursor: not-allowed;
+.sidebar__logout:hover {
+  border-radius: 9px;
+  background: #f4f8f8;
+  color: var(--color-teal-dark);
 }
 
 .sidebar__logout span:nth-child(2) {
   font-size: 12px;
   font-weight: 600;
-}
-
-.sidebar__coming-soon {
-  margin-left: auto;
-  color: #a4afbd;
-  font-size: 9px;
 }
 
 .sidebar__version {

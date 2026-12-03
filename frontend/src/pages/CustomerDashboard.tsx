@@ -1,17 +1,26 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import DashboardHeader from '../components/DashboardHeader'
 import Icon from '../components/Icon'
 import OverviewCard from '../components/OverviewCard'
 import ProductCard from '../components/ProductCard'
 import RecentApplications from '../components/RecentApplications'
 import Sidebar from '../components/Sidebar'
+import { useAuth } from '../context/useAuth'
 import useDashboard from '../context/useDashboard'
 import './CustomerDashboard.css'
 
 function CustomerDashboard() {
   const { applications, products, unreadNotifications } = useDashboard()
+  const { logout } = useAuth()
+  const navigate = useNavigate()
   const [activeSection, setActiveSection] = useState('dashboard')
   const [isSidebarOpen, setSidebarOpen] = useState(false)
+
+  function handleLogout() {
+    logout()
+    navigate('/login', { replace: true })
+  }
 
   const stats = useMemo(
     () => [
@@ -57,6 +66,7 @@ function CustomerDashboard() {
         isOpen={isSidebarOpen}
         onNavigate={setActiveSection}
         onClose={() => setSidebarOpen(false)}
+        onLogout={handleLogout}
       />
       {isSidebarOpen && (
         <button
