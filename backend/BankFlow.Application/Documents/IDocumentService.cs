@@ -9,6 +9,8 @@ public interface IDocumentService
         Guid applicationId,
         UploadDocumentRequest request);
     Task<List<DocumentResponse>> GetAllDocumentsAsync();
+    Task<(byte[] FileBytes, string ContentType, string FileName)?> GetDocumentFileAsync(
+    Guid documentId);
 
 Task<DocumentResponse?> ReviewDocumentAsync(
     Guid documentId,

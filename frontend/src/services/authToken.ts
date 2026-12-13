@@ -13,7 +13,19 @@ interface JwtClaims {
   email?: unknown
   role?: unknown
   exp?: unknown
+  'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'?: unknown
+  'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'?: unknown
+  'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'?: unknown
+  'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'?: unknown
 }
+
+const nameIdentifierClaim =
+  'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'
+const nameClaim = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'
+const emailClaim =
+  'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'
+const roleClaim =
+  'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
 
 const roleHomePaths: Record<UserRole, string> = {
   Customer: '/customer/dashboard',
@@ -48,8 +60,11 @@ export function getAuthenticatedUser(token: string): AuthenticatedUser {
     throw new Error('The authentication response contained an unreadable JWT.')
   }
 
-  // JwtSecurityTokenHandler maps the ClaimTypes used by AuthService to these JWT claim names.
-  const { nameid, unique_name: name, email, role, exp } = claims
+  const nameid = claims.nameid ?? claims[nameIdentifierClaim]
+  const name = claims.unique_name ?? claims[nameClaim]
+  const email = claims.email ?? claims[emailClaim]
+  const role = claims.role ?? claims[roleClaim]
+  const { exp } = claims
 
   if (
     typeof nameid !== 'string' ||
@@ -58,7 +73,9 @@ export function getAuthenticatedUser(token: string): AuthenticatedUser {
     (role !== 'Customer' && role !== 'Agent' && role !== 'Admin') ||
     typeof exp !== 'number'
   ) {
-    throw new Error('The authentication token is missing required user claims.')
+    throw new Error(
+      'The authentication token is missing or has invalid required user claims.',
+    )
   }
 
   if (exp <= Math.floor(Date.now() / 1000)) {

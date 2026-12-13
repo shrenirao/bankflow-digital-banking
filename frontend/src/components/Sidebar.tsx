@@ -4,6 +4,7 @@ import './Sidebar.css'
 interface SidebarProps {
   activeSection: string
   isOpen: boolean
+  mockUnreadNotifications: number
   onNavigate: (section: string) => void
   onClose: () => void
   onLogout: () => void
@@ -21,6 +22,7 @@ const navigationItems: { label: string; href: string; icon: IconName }[] = [
 function Sidebar({
   activeSection,
   isOpen,
+  mockUnreadNotifications,
   onNavigate,
   onClose,
   onLogout,
@@ -58,7 +60,9 @@ function Sidebar({
               <Icon name={item.icon} size={19} />
               <span>{item.label}</span>
               {section === 'notifications' && (
-                <span className="sidebar__notification-count">2</span>
+                <span className="sidebar__notification-count">
+                  {mockUnreadNotifications}
+                </span>
               )}
             </a>
           )

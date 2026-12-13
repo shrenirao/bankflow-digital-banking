@@ -6,12 +6,26 @@ import OverviewCard from '../components/OverviewCard'
 import ProductCard from '../components/ProductCard'
 import RecentApplications from '../components/RecentApplications'
 import Sidebar from '../components/Sidebar'
+import SupportTickets from '../components/SupportTickets'
 import { useAuth } from '../context/useAuth'
 import useDashboard from '../context/useDashboard'
 import './CustomerDashboard.css'
 
 function CustomerDashboard() {
-  const { applications, products, unreadNotifications } = useDashboard()
+  const {
+    applications,
+    products,
+    mockUnreadNotifications,
+    productsLoading,
+    productsError,
+    applicationsLoading,
+    applicationsError,
+    applyingProductId,
+    applicationFeedback,
+    refreshProducts,
+    refreshApplications,
+    applyForProduct,
+  } = useDashboard()
   const { logout } = useAuth()
   const navigate = useNavigate()
   const [activeSection, setActiveSection] = useState('dashboard')
@@ -23,40 +37,52 @@ function CustomerDashboard() {
   }
 
   const stats = useMemo(
-    () => [
-      {
-        label: 'Total applications',
-        value: applications.length,
-        detail: 'Across all products',
-        icon: 'total' as const,
-        tone: 'navy' as const,
-      },
-      {
-        label: 'Under review',
-        value: applications.filter((item) => item.status === 'Under review')
-          .length,
-        detail: 'We’re reviewing your details',
-        icon: 'review' as const,
-        tone: 'amber' as const,
-      },
-      {
-        label: 'Approved',
-        value: applications.filter((item) => item.status === 'Approved').length,
-        detail: 'Ready for your next step',
-        icon: 'approved' as const,
-        tone: 'green' as const,
-      },
-      {
-        label: 'Pending documents',
-        value: applications.filter(
-          (item) => item.status === 'Documents required',
-        ).length,
-        detail: 'Action may be needed',
-        icon: 'pending' as const,
-        tone: 'violet' as const,
-      },
-    ],
-    [applications],
+    () => {
+      const countsUnavailable =
+        applications.length === 0 &&
+        (applicationsLoading || applicationsError !== null)
+
+      return [
+        {
+          label: 'Total applications',
+          value: countsUnavailable ? null : applications.length,
+          detail: 'Across all products',
+          icon: 'total' as const,
+          tone: 'navy' as const,
+        },
+        {
+          label: 'Under review',
+          value: countsUnavailable
+            ? null
+            : applications.filter((item) => item.status === 'Under review')
+                .length,
+          detail: 'We’re reviewing your details',
+          icon: 'review' as const,
+          tone: 'amber' as const,
+        },
+        {
+          label: 'Approved',
+          value: countsUnavailable
+            ? null
+            : applications.filter((item) => item.status === 'Approved').length,
+          detail: 'Ready for your next step',
+          icon: 'approved' as const,
+          tone: 'green' as const,
+        },
+        {
+          label: 'Pending documents',
+          value: countsUnavailable
+            ? null
+            : applications.filter(
+                (item) => item.status === 'Documents required',
+              ).length,
+          detail: 'Action may be needed',
+          icon: 'pending' as const,
+          tone: 'violet' as const,
+        },
+      ]
+    },
+    [applications, applicationsError, applicationsLoading],
   )
 
   return (
@@ -64,6 +90,7 @@ function CustomerDashboard() {
       <Sidebar
         activeSection={activeSection}
         isOpen={isSidebarOpen}
+        mockUnreadNotifications={mockUnreadNotifications}
         onNavigate={setActiveSection}
         onClose={() => setSidebarOpen(false)}
         onLogout={handleLogout}
@@ -115,14 +142,57 @@ function CustomerDashboard() {
                 Simple options. Clear next steps.
               </span>
             </div>
-            <div className="product-grid">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            {productsError && (
+              <div className="dashboard-data-error" role="alert">
+                <p>{productsError}</p>
+                <button type="button" onClick={() => void refreshProducts()}>
+                  Try again
+                </button>
+              </div>
+            )}
+            {productsLoading && products.length === 0 && (
+              <p className="dashboard-data-message" role="status">
+                Loading banking products…
+              </p>
+            )}
+            {!productsLoading && !productsError && products.length === 0 && (
+              <p className="dashboard-data-message">
+                No banking products are available right now.
+              </p>
+            )}
+            {products.length > 0 && (
+              <div className="product-grid">
+                {products.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    isApplying={applyingProductId === product.id}
+                    isSubmitting={applyingProductId !== null}
+                    onApply={(selectedProduct) =>
+                      void applyForProduct(selectedProduct)
+                    }
+                  />
+                ))}
+              </div>
+            )}
+            {applicationFeedback && (
+              <p
+                className={`dashboard-feedback dashboard-feedback--${applicationFeedback.type}`}
+                role={
+                  applicationFeedback.type === 'error' ? 'alert' : 'status'
+                }
+              >
+                {applicationFeedback.message}
+              </p>
+            )}
           </section>
 
-          <RecentApplications applications={applications} />
+          <RecentApplications
+            applications={applications}
+            isLoading={applicationsLoading}
+            error={applicationsError}
+            onRetry={() => void refreshApplications()}
+          />
 
           <section className="dashboard-utilities" aria-label="More information">
             <article className="utility-card" id="documents">
@@ -132,9 +202,11 @@ function CustomerDashboard() {
               <div>
                 <h3>Documents</h3>
                 <p>
-                  {stats[3].value > 0
-                    ? `${stats[3].value} application needs a document.`
-                    : 'No documents are waiting for you.'}
+                  {stats[3].value === null
+                    ? 'Application counts are loading.'
+                    : stats[3].value > 0
+                      ? `${stats[3].value} application needs a document.`
+                      : 'No documents are waiting for you.'}
                 </p>
               </div>
               <a href="#applications" aria-label="View application documents">
@@ -148,30 +220,22 @@ function CustomerDashboard() {
               <div>
                 <h3>Notifications</h3>
                 <p>
-                  {unreadNotifications > 0
-                    ? `You have ${unreadNotifications} unread updates.`
+                  {mockUnreadNotifications > 0
+                    ? `Mock data: ${mockUnreadNotifications} unread updates.`
                     : 'You’re all caught up.'}
                 </p>
               </div>
               <span className="utility-card__count">
-                {unreadNotifications.toString().padStart(2, '0')}
+                {mockUnreadNotifications.toString().padStart(2, '0')}
               </span>
-            </article>
-            <article className="utility-card" id="support">
-              <span className="utility-card__icon utility-card__icon--green">
-                <Icon name="support" size={18} />
-              </span>
-              <div>
-                <h3>Need support?</h3>
-                <p>Help with your account is just around the corner.</p>
-              </div>
-              <span className="utility-card__availability">Here to help</span>
             </article>
           </section>
 
+          <SupportTickets />
+
           <footer className="dashboard-footer">
             <span>© 2026 BankFlow</span>
-            <span>Demo dashboard · Sample data</span>
+            <span>Products and applications from your account · Notifications are mock data</span>
           </footer>
         </main>
       </div>

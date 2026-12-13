@@ -1,15 +1,36 @@
 export type ApplicationStatus =
+  | 'Draft'
   | 'Under review'
   | 'Approved'
   | 'Documents required'
   | 'Submitted'
+  | 'Rejected'
+  | 'Status unavailable'
+
+export function getApplicationStatusLabel(status: number): ApplicationStatus {
+  switch (status) {
+    case 0:
+      return 'Draft'
+    case 1:
+      return 'Submitted'
+    case 2:
+      return 'Under review'
+    case 3:
+      return 'Documents required'
+    case 4:
+      return 'Approved'
+    case 5:
+      return 'Rejected'
+    default:
+      return 'Status unavailable'
+  }
+}
 
 export interface BankingProduct {
   id: string
   name: string
+  productType: string
   description: string
-  detail: string
-  kind: 'savings' | 'loan'
 }
 
 export interface RecentApplication {
@@ -23,58 +44,24 @@ export interface RecentApplication {
 export interface DashboardData {
   products: BankingProduct[]
   applications: RecentApplication[]
-  unreadNotifications: number
+  mockUnreadNotifications: number
 }
 
-// Temporary dashboard fixtures for the UI milestone; replace with API data later.
-export const MOCK_DASHBOARD_DATA: DashboardData = {
-  products: [
-    {
-      id: 'savings',
-      name: 'Savings Account',
-      description:
-        'Build your savings with a flexible account designed for everyday life.',
-      detail: 'No monthly maintenance fee',
-      kind: 'savings',
-    },
-    {
-      id: 'personal-loan',
-      name: 'Personal Loan',
-      description:
-        'Get a little closer to your goals with simple, predictable borrowing.',
-      detail: 'Flexible repayment options',
-      kind: 'loan',
-    },
-  ],
-  applications: [
-    {
-      id: 'savings-application',
-      name: 'Savings Account',
-      reference: 'BF-2026-00418',
-      status: 'Under review',
-      updated: 'Today, 9:42 AM',
-    },
-    {
-      id: 'personal-loan-application',
-      name: 'Personal Loan',
-      reference: 'BF-2026-00376',
-      status: 'Approved',
-      updated: 'Yesterday',
-    },
-    {
-      id: 'savings-application-secondary',
-      name: 'Savings Account',
-      reference: 'BF-2026-00291',
-      status: 'Documents required',
-      updated: 'Nov 28, 2026',
-    },
-    {
-      id: 'personal-loan-application-secondary',
-      name: 'Personal Loan',
-      reference: 'BF-2026-00154',
-      status: 'Submitted',
-      updated: 'Nov 21, 2026',
-    },
-  ],
-  unreadNotifications: 2,
+export interface ApplicationFeedback {
+  type: 'success' | 'error'
+  message: string
 }
+
+export interface DashboardContextValue extends DashboardData {
+  productsLoading: boolean
+  productsError: string | null
+  applicationsLoading: boolean
+  applicationsError: string | null
+  applyingProductId: string | null
+  applicationFeedback: ApplicationFeedback | null
+  refreshProducts: () => Promise<void>
+  refreshApplications: () => Promise<void>
+  applyForProduct: (product: BankingProduct) => Promise<void>
+}
+
+export const MOCK_UNREAD_NOTIFICATIONS = 2

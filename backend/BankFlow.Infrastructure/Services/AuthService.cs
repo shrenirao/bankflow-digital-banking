@@ -1,11 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Text;
 using BankFlow.Application.Auth.DTOs;
 using BankFlow.Application.Auth.Services;
 using BankFlow.Domain.Entities;
 using BankFlow.Domain.Enums;
 using BankFlow.Infrastructure.Persistence;
+using BankFlow.Infrastructure.Security;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -75,9 +75,6 @@ public class AuthService : IAuthService
 
     private string GenerateJwtToken(User user)
     {
-        var key = _configuration["Jwt:Key"]
-            ?? throw new InvalidOperationException("JWT key is missing.");
-
         var claims = new[]
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -87,7 +84,7 @@ public class AuthService : IAuthService
         };
 
         var signingKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(key));
+            JwtSigningKey.GetKeyBytes(_configuration["Jwt:Key"]));
 
         var credentials = new SigningCredentials(
             signingKey, SecurityAlgorithms.HmacSha256);

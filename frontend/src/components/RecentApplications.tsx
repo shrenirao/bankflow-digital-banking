@@ -1,12 +1,24 @@
+import { Link, useNavigate } from 'react-router-dom'
 import type { RecentApplication } from '../services/dashboardData'
+import ApplicationStatusBadge from './ApplicationStatusBadge'
 import Icon from './Icon'
 import './RecentApplications.css'
 
 interface RecentApplicationsProps {
   applications: RecentApplication[]
+  isLoading: boolean
+  error: string | null
+  onRetry: () => void
 }
 
-function RecentApplications({ applications }: RecentApplicationsProps) {
+function RecentApplications({
+  applications,
+  isLoading,
+  error,
+  onRetry,
+}: RecentApplicationsProps) {
+  const navigate = useNavigate()
+
   return (
     <section className="applications-panel" id="applications">
       <div className="applications-panel__header">
@@ -18,7 +30,28 @@ function RecentApplications({ applications }: RecentApplicationsProps) {
           View all <Icon name="arrow-right" size={15} />
         </a>
       </div>
-      <div className="applications-table-wrap">
+      {error && (
+        <div className="dashboard-data-error" role="alert">
+          <p>{error}</p>
+          <button type="button" onClick={onRetry}>
+            Try again
+          </button>
+        </div>
+      )}
+      {isLoading && (
+        <p className="dashboard-data-message" role="status">
+          {applications.length > 0
+            ? 'Refreshing your applications…'
+            : 'Loading your applications…'}
+        </p>
+      )}
+      {!isLoading && !error && applications.length === 0 && (
+        <p className="dashboard-data-message">
+          You haven’t submitted any applications yet.
+        </p>
+      )}
+      {applications.length > 0 && (
+        <div className="applications-table-wrap">
         <table className="applications-table">
           <thead>
             <tr>
@@ -30,15 +63,17 @@ function RecentApplications({ applications }: RecentApplicationsProps) {
           </thead>
           <tbody>
             {applications.map((application) => (
-              <tr key={application.id}>
+              <tr
+                key={application.id}
+                className="applications-table__row"
+                onClick={() =>
+                  navigate(`/customer/applications/${application.id}`)
+                }
+              >
                 <td>
                   <span className="applications-table__product-mark">
                     <Icon
-                      name={
-                        application.name === 'Savings Account'
-                          ? 'savings'
-                          : 'loan'
-                      }
+                      name="applications"
                       size={16}
                     />
                   </span>
@@ -47,51 +82,50 @@ function RecentApplications({ applications }: RecentApplicationsProps) {
                   </span>
                 </td>
                 <td className="applications-table__reference">
-                  {application.reference}
+                  <Link
+                    className="applications-table__application-link"
+                    to={`/customer/applications/${application.id}`}
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    {application.reference}
+                  </Link>
                 </td>
                 <td className="applications-table__updated">
                   <Icon name="calendar" size={14} />
                   {application.updated}
                 </td>
                 <td>
-                  <span
-                    className={`status-pill status-pill--${application.status
-                      .toLowerCase()
-                      .replace(/ /g, '-')}`}
-                  >
-                    <span />
-                    {application.status}
-                  </span>
+                  <ApplicationStatusBadge status={application.status} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-      <div className="applications-mobile-list">
-        {applications.map((application) => (
-          <article className="application-mobile-card" key={application.id}>
-            <div className="application-mobile-card__heading">
-              <div>
-                <strong>{application.name}</strong>
-                <span>{application.reference}</span>
+        </div>
+      )}
+      {applications.length > 0 && (
+        <div className="applications-mobile-list">
+          {applications.map((application) => (
+            <Link
+              className="application-mobile-card"
+              key={application.id}
+              to={`/customer/applications/${application.id}`}
+            >
+              <div className="application-mobile-card__heading">
+                <div>
+                  <strong>{application.name}</strong>
+                  <span>{application.reference}</span>
+                </div>
+                <ApplicationStatusBadge status={application.status} />
               </div>
-              <span
-                className={`status-pill status-pill--${application.status
-                  .toLowerCase()
-                  .replace(/ /g, '-')}`}
-              >
-                <span />
-                {application.status}
-              </span>
-            </div>
-            <div className="application-mobile-card__updated">
-              <Icon name="calendar" size={14} />
-              Updated {application.updated}
-            </div>
-          </article>
-        ))}
-      </div>
+              <div className="application-mobile-card__updated">
+                <Icon name="calendar" size={14} />
+                Updated {application.updated}
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

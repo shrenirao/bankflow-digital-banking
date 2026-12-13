@@ -1,10 +1,10 @@
+using BankFlow.API.Configuration;
 using BankFlow.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using BankFlow.Application.Auth.Services;
 using BankFlow.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using Microsoft.OpenApi;
 using BankFlow.Application.Products;
 using BankFlow.Application.Applications;
@@ -12,7 +12,12 @@ using BankFlow.Application.Documents;
 using BankFlow.Application.Notifications;
 using BankFlow.Application.Tickets;
 using BankFlow.Application.AI;
+using BankFlow.Infrastructure.Security;
 var builder = WebApplication.CreateBuilder(args);
+var jwtKeyBytes = JwtSigningKey.GetKeyBytes(
+    builder.Configuration["Jwt:Key"]);
+var connectionString = PostgresConnectionStringValidator.Validate(
+    builder.Configuration.GetConnectionString("DefaultConnection"));
 
 // Add services to the container.
 builder.Services.AddHttpClient<IAssistantService, GeminiAssistantService>();
@@ -20,13 +25,8 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<BankFlowDbContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    ));
+    options.UseNpgsql(connectionString));
 builder.Services.AddScoped<IAuthService, AuthService>();
-
-var jwtKey = builder.Configuration["Jwt:Key"]
-    ?? throw new InvalidOperationException("JWT key is missing.");
 
 builder.Services.AddAuthentication(
     JwtBearerDefaults.AuthenticationScheme)
@@ -43,7 +43,7 @@ builder.Services.AddAuthentication(
             ValidAudience = builder.Configuration["Jwt:Audience"],
 
             IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(jwtKey))
+                jwtKeyBytes)
         };
     });
 

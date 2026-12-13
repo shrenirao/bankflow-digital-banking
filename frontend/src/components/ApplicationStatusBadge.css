@@ -1,0 +1,49 @@
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 20px;
+  background: #f1f3f6;
+  color: #6d7c90;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.status-pill > span {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill--under-review {
+  background: #fff6e8;
+  color: #b98531;
+}
+
+.status-pill--approved {
+  background: #eaf6f0;
+  color: #328368;
+}
+
+.status-pill--documents-required {
+  background: #f4effa;
+  color: #8068a5;
+}
+
+.status-pill--submitted {
+  background: #eef3fa;
+  color: #5d779c;
+}
+
+.status-pill--rejected {
+  background: #fbebeb;
+  color: #a64e4e;
+}
+
+.status-pill--current {
+  box-shadow: 0 0 0 2px rgb(8 127 114 / 18%);
+  font-weight: 700;
+}

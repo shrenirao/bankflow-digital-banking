@@ -4,7 +4,7 @@ import './OverviewCard.css'
 
 interface OverviewCardProps {
   label: string
-  value: number
+  value: number | null
   detail: string
   icon: IconName
   tone: 'navy' | 'amber' | 'green' | 'violet'
@@ -19,7 +19,9 @@ function OverviewCard({ label, value, detail, icon, tone }: OverviewCardProps) {
           <Icon name={icon} size={18} />
         </span>
       </div>
-      <div className="overview-card__value">{value.toString().padStart(2, '0')}</div>
+      <div className="overview-card__value">
+        {value === null ? '—' : value.toString().padStart(2, '0')}
+      </div>
       <div className="overview-card__detail">{detail}</div>
     </article>
   )

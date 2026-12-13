@@ -1,3 +1,4 @@
+
 using System.Security.Claims;
 using BankFlow.Application.Documents;
 using BankFlow.Application.Documents.DTOs;
@@ -23,6 +24,22 @@ public class AdminDocumentsController : ControllerBase
     {
         var documents = await _documentService.GetAllDocumentsAsync();
         return Ok(documents);
+    }
+
+    [HttpGet("{id:guid}/file")]
+    public async Task<IActionResult> GetDocumentFile(Guid id)
+    {
+        var result = await _documentService.GetDocumentFileAsync(id);
+
+        if (result == null)
+            return NotFound(new { message = "Document or file not found." });
+
+        return File(
+            result.Value.FileBytes,
+            result.Value.ContentType,
+            result.Value.FileName,
+            enableRangeProcessing: true
+        );
     }
 
     [HttpPatch("{id:guid}/review")]

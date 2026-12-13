@@ -37,6 +37,26 @@ public class DocumentService : IDocumentService
         _context = context;
         _environment = environment;
     }
+    public async Task<(byte[] FileBytes, string ContentType, string FileName)?> GetDocumentFileAsync(
+    Guid documentId)
+{
+    var document = await _context.KycDocuments
+        .FirstOrDefaultAsync(d => d.Id == documentId);
+
+    if (document == null)
+        return null;
+
+    if (!System.IO.File.Exists(document.FilePath))
+        return null;
+
+    var fileBytes = await System.IO.File.ReadAllBytesAsync(document.FilePath);
+
+    return (
+        fileBytes,
+        document.ContentType,
+        document.FileName
+    );
+}
     public async Task<DocumentResponse?> ReviewDocumentAsync(
     Guid documentId,
     Guid adminId,

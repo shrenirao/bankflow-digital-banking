@@ -11,7 +11,9 @@ import DashboardProvider from './context/DashboardProvider'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import CustomerDashboard from './pages/CustomerDashboard'
-import RoleLandingPage from './pages/RoleLandingPage'
+import CustomerApplicationDetails from './pages/CustomerApplicationDetails'
+import AgentDashboard from './pages/AgentDashboard'
+import AdminDashboard from './pages/AdminDashboard'
 import { getHomePathForRole } from './services/authToken'
 import { useAuth } from './context/useAuth'
 import ProtectedRoute, { GuestRoute } from './routing/ProtectedRoute'
@@ -38,7 +40,9 @@ function RouteTitle() {
       '/admin/dashboard': 'Admin workspace | BankFlow',
     }
 
-    document.title = titles[pathname] ?? 'BankFlow | Digital Banking'
+    document.title = pathname.startsWith('/customer/applications/')
+      ? 'Application details | BankFlow'
+      : (titles[pathname] ?? 'BankFlow | Digital Banking')
   }, [pathname])
 
   return null
@@ -63,17 +67,21 @@ function AppRoutes() {
               </DashboardProvider>
             }
           />
+          <Route
+            path="/customer/applications/:id"
+            element={<CustomerApplicationDetails />}
+          />
         </Route>
         <Route element={<ProtectedRoute allowedRoles={['Agent']} />}>
           <Route
             path="/agent/dashboard"
-            element={<RoleLandingPage role="Agent" />}
+            element={<AgentDashboard />}
           />
         </Route>
         <Route element={<ProtectedRoute allowedRoles={['Admin']} />}>
           <Route
             path="/admin/dashboard"
-            element={<RoleLandingPage role="Admin" />}
+            element={<AdminDashboard />}
           />
         </Route>
         <Route path="*" element={<HomeRedirect />} />

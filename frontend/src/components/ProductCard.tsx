@@ -1,38 +1,45 @@
+import { isValidGuid } from '../services/dashboardApi'
 import type { BankingProduct } from '../services/dashboardData'
 import Icon from './Icon'
 import './ProductCard.css'
 
 interface ProductCardProps {
   product: BankingProduct
+  isApplying: boolean
+  isSubmitting: boolean
+  onApply: (product: BankingProduct) => void
 }
 
-function ProductCard({ product }: ProductCardProps) {
-  const icon = product.kind === 'savings' ? 'savings' : 'loan'
-
+function ProductCard({
+  product,
+  isApplying,
+  isSubmitting,
+  onApply,
+}: ProductCardProps) {
   return (
-    <article className={`product-card product-card--${product.kind}`}>
+    <article className="product-card">
       <div className="product-card__top">
         <span className="product-card__icon">
-          <Icon name={icon} size={21} />
+          <Icon name="products" size={21} />
         </span>
-        <span className="product-card__tag">PERSONAL</span>
+        <span className="product-card__tag">{product.productType}</span>
       </div>
       <h3>{product.name}</h3>
       <p className="product-card__description">{product.description}</p>
-      <div className="product-card__detail">
-        <span className="product-card__detail-dot" />
-        {product.detail}
-      </div>
       <button
         className="product-card__action"
         type="button"
-        disabled
-        aria-label={`Apply now for ${product.name}; application flow coming soon`}
-        title="Application flow coming soon."
+        disabled={isSubmitting || !isValidGuid(product.id)}
+        aria-label={
+          isApplying
+            ? `Submitting an application for ${product.name}`
+            : `Apply now for ${product.name}`
+        }
+        onClick={() => onApply(product)}
       >
-        Apply now <Icon name="arrow-right" size={16} />
+        {isApplying ? 'Submitting…' : 'Apply now'}
+        {!isApplying && <Icon name="arrow-right" size={16} />}
       </button>
-      <span className="product-card__coming-soon">Applications coming soon</span>
     </article>
   )
 }

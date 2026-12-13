@@ -43,6 +43,32 @@
   overflow-x: auto;
 }
 
+.dashboard-data-message,
+.dashboard-data-error {
+  margin: 0;
+  padding: 18px 22px;
+  color: #78869a;
+  font-size: 11px;
+}
+
+.dashboard-data-error {
+  color: #a33b3b;
+}
+
+.dashboard-data-error p {
+  margin: 0 0 8px;
+}
+
+.dashboard-data-error button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-teal-dark);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .applications-table {
   width: 100%;
   border-collapse: collapse;
@@ -79,6 +105,23 @@
   font-weight: 600;
 }
 
+.applications-table__row {
+  cursor: pointer;
+}
+
+.applications-table__row:hover {
+  background: #fbfcfd;
+}
+
+.applications-table__application-link {
+  color: inherit;
+}
+
+.applications-table__application-link:hover {
+  color: var(--color-teal-dark);
+  text-decoration: underline;
+}
+
 .applications-table__product-mark {
   display: grid;
   width: 30px;
@@ -106,46 +149,6 @@
   vertical-align: -3px;
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border-radius: 20px;
-  background: #f1f3f6;
-  color: #6d7c90;
-  font-size: 9px;
-  font-weight: 600;
-}
-
-.status-pill > span {
-  width: 5px;
-  height: 5px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.status-pill--under-review {
-  background: #fff6e8;
-  color: #b98531;
-}
-
-.status-pill--approved {
-  background: #eaf6f0;
-  color: #328368;
-}
-
-.status-pill--documents-required {
-  background: #f4effa;
-  color: #8068a5;
-}
-
-.status-pill--submitted {
-  background: #eef3fa;
-  color: #5d779c;
-}
-
 .applications-mobile-list {
   display: none;
 }
@@ -169,8 +172,14 @@
   }
 
   .application-mobile-card {
+    display: block;
     padding: 14px 3px;
     border-top: 1px solid #f0f3f6;
+    color: inherit;
+  }
+
+  .application-mobile-card:hover {
+    background: #fbfcfd;
   }
 
   .application-mobile-card__heading {

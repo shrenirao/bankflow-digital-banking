@@ -8,7 +8,7 @@ interface DashboardHeaderProps {
 }
 
 function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
-  const { unreadNotifications } = useDashboard()
+  const { mockUnreadNotifications } = useDashboard()
   const { user } = useAuth()
   const customerName = user?.name ?? 'Customer'
   const firstName = customerName.split(' ')[0]
@@ -40,10 +40,10 @@ function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
         <a
           className="dashboard-header__notification"
           href="#notifications"
-          aria-label={`Notifications, ${unreadNotifications} unread`}
+          aria-label={`Notifications, ${mockUnreadNotifications} unread (mock data)`}
         >
           <Icon name="notifications" size={19} />
-          {unreadNotifications > 0 && (
+          {mockUnreadNotifications > 0 && (
             <span className="dashboard-header__notification-dot" />
           )}
         </a>
