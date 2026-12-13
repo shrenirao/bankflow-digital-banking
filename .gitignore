@@ -1,0 +1,59 @@
+# .NET build outputs and test results
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+**/TestResults/
+*.trx
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Node.js dependencies and build outputs
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+**/.vite/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local configuration and secrets
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/appsettings.*.Local.json
+**/secrets.json
+**/secrets.*.json
+**/*.secrets.json
+**/*.secret
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.p12
+
+# User-uploaded files
+**/uploads/
+**/uploads/kyc/
+
+# IDE workspace files
+**/.vscode/*
+!**/.vscode/extensions.json
+**/.idea/
+*.code-workspace
+
+# Operating system files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+**/Thumbs.db
+Desktop.ini
+**/Desktop.ini
+ehthumbs.db
+._*
+**/._*
